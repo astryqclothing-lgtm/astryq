@@ -1,0 +1,169 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASTRYQ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0f;
+      --fg:#f5f5f7;
+      --muted:#9b9ba3;
+      --accent:#7f5af0;
+      --glass:rgba(255,255,255,0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif}
+    a{text-decoration:none;color:inherit}
+
+    /* CURSOR LOGO */
+    .cursor-logo{
+      position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
+      width:64px;height:64px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:800;letter-spacing:2px;
+      background:radial-gradient(circle at 30% 30%, #9f7cff, #5a3df0);
+      color:white;mix-blend-mode:exclusion;
+      transform:translate(-50%,-50%);
+      transition:transform .12s ease-out;
+    }
+
+    header{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter:blur(16px);
+      background:rgba(11,11,15,0.6);
+      padding:16px 32px;
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    header nav a{margin-left:24px;color:var(--muted);font-size:14px}
+    header nav a:hover{color:var(--fg)}
+
+    section{padding:96px 10vw}
+
+    .brand-intro{
+      min-height:100vh;
+      display:flex;flex-direction:column;justify-content:center;
+    }
+    .brand-intro h1{
+      font-size:clamp(3rem,8vw,7rem);
+      line-height:1;letter-spacing:-2px
+    }
+    .brand-intro p{max-width:520px;color:var(--muted);margin-top:24px}
+
+    .glass{
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:24px;padding:40px
+    }
+
+    .grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px
+    }
+
+    .product{
+      border-radius:24px;overflow:hidden;
+      background:#111;
+      transition:transform .3s ease, box-shadow .3s ease
+    }
+    .product:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+    .product img{width:100%;height:320px;object-fit:cover}
+    .product div{padding:20px}
+
+    button{
+      background:var(--accent);border:none;color:white;
+      padding:12px 20px;border-radius:999px;cursor:pointer;font-weight:600
+    }
+
+    footer{padding:64px 10vw;color:var(--muted);font-size:14px}
+
+    @media(max-width:768px){
+      section{padding:72px 6vw}
+      header nav{display:none}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor-logo">ASTRYQ</div>
+
+  <header>
+    <strong>ASTRYQ</strong>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#makers">From the Makers</a>
+      <a href="#collection">Collection</a>
+      <a href="#contact">Contact</a>
+      <a href="#cart">Cart</a>
+    </nav>
+  </header>
+
+  <section class="brand-intro">
+    <h1>ASTRYQ</h1>
+    <p>Future‑forward fashion. Gender‑fluid. Emotion‑driven. Built for the ones who refuse labels.</p>
+  </section>
+
+  <section id="about">
+    <div class="glass">
+      <h2>About the Brand</h2>
+      <p>Edit this text freely. This section is intentionally open so you can redefine ASTRYQ anytime — values, vibe, story.</p>
+    </div>
+  </section>
+
+  <section id="makers">
+    <div class="glass">
+      <h2>A Note From the Makers</h2>
+      <p>This is your voice. Keep it raw. Keep it human.</p>
+    </div>
+  </section>
+
+  <section id="collection">
+    <h2>Go Through the Collection</h2>
+    <p style="color:var(--muted)">Rename, reorder, or redesign these categories however you want.</p>
+    <div class="grid" style="margin-top:32px">
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1520975922284-7b9580c1b25b" />
+        <div><h4>Drop 01</h4><button>Add to Cart</button></div>
+      </div>
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c" />
+        <div><h4>Drop 02</h4><button>Add to Cart</button></div>
+      </div>
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f" />
+        <div><h4>Drop 03</h4><button>Add to Cart</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cart">
+    <div class="glass">
+      <h2>Your Cart</h2>
+      <p>This is a frontend‑only demo. For real payments, plug Stripe later.</p>
+      <button>Checkout</button>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="glass">
+      <h2>Contact</h2>
+      <p>Email, socials, or a form — your choice.</p>
+    </div>
+  </section>
+
+  <footer>
+    © ASTRYQ. Built to be edited. Broken on purpose.
+  </footer>
+
+  <script>
+    const cursor = document.querySelector('.cursor-logo');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+  </script>
+
+</body>
+</html>
+
